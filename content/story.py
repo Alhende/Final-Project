@@ -10,7 +10,7 @@ from content.npcs import clockmaker_interaction
 from systems.challenges import missing_cities_puzzle, broken_clocks_puzzle
 from security.security import audit_log
 from systems.inventory import inventory
-from security.save_load import save_game, load_game
+from engine.state import enter_scene, load_progress, save_progress, story_flags
 # Opening scene
 opening_scene = {
     "title": "THE MUSEUM OF THINGS THAT NEVER HAPPENED",
@@ -81,22 +81,12 @@ clocks_scene = {
 }
 
 
-# Story flags
-story_flags = {
-    "met_forgotten_visitor": False,
-    "visited_letters": False,
-    "visited_cities": False,
-    "visited_clocks": False,
-    "has_clue": False,
-    "found_letter": False,
-    "found_map": False,
-    "found_clock_hand": False
-}
 intro_shown = False
 
 # Opening scene function
 def opening_Scene():
     global intro_shown
+    enter_scene("museum_hall")
 
     if not intro_shown:
 
@@ -141,21 +131,16 @@ def opening_Scene():
             print("5. Save game")
             print("6. Load game")
         elif choice == "5":
-            save_game(inventory, story_flags)
-
+            save_progress()
         elif choice == "6":
-            game_data = load_game()
-
-            if game_data is not None:
-                inventory.clear()
-                inventory.extend(game_data["inventory"])
-                story_flags.update(game_data["story_flags"])
+            load_progress()
         else:
             print("Invalid choice. Please enter 1, 2, 3, 4, 5, or 6.")
             audit_log("Invalid Input", "Failure")
 
     # Send the player to the selected story path
     if choice == "1":
+        enter_scene("letters")
         story_flags["visited_letters"] = True
         print("\n" + story_paths["1"]["name"])
         print(story_paths["1"]["description"])
@@ -202,6 +187,7 @@ def opening_Scene():
                 story_flags["has_clue"] = True
 
     elif choice == "2":
+        enter_scene("cities")
         story_flags["visited_cities"] = True
         print("\n" + story_paths["2"]["name"])
         print(story_paths["2"]["description"])
@@ -218,6 +204,7 @@ def opening_Scene():
             story_flags["has_clue"] = True
 
     elif choice == "3":
+        enter_scene("clocks")
         story_flags["visited_clocks"] = True
         clock_result = clockmaker_interaction()
 
@@ -230,6 +217,7 @@ def opening_Scene():
             story_flags["has_clue"] = True
 # Three possible endings
 def choose_ending():
+    enter_scene("final_exhibition")
     print("\nTHE FINAL EXHIBITION")
     print("You have discovered the museum's hidden memories.")
     print("\nChoose your fate:")
