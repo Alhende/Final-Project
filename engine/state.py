@@ -57,8 +57,11 @@ def load_progress():
     if data is None:
         return False
 
+    # Rebuild the inventory without adding the same item twice
     inventory.clear()
-    inventory.extend(data["inventory"])
+    for item in data["inventory"]:
+        if item not in inventory:
+            inventory.append(item)
     story_flags.clear()
     story_flags.update(DEFAULT_FLAGS)
     story_flags.update(data["story_flags"])
