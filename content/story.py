@@ -10,7 +10,7 @@ from content.npcs import clockmaker_interaction
 from systems.challenges import missing_cities_puzzle, broken_clocks_puzzle
 from security.security import audit_log
 from systems.inventory import inventory
-from engine.state import enter_scene, load_progress, save_progress, story_flags
+from engine.state import enter_scene, get_scene, load_progress, save_progress, story_flags
 # Opening scene
 opening_scene = {
     "title": "THE MUSEUM OF THINGS THAT NEVER HAPPENED",
@@ -133,7 +133,17 @@ def opening_Scene():
         elif choice == "5":
             save_progress()
         elif choice == "6":
-            load_progress()
+            # After a successful load, send the player back to the saved scene
+            if load_progress():
+                saved_scene = get_scene()
+                scene_choices = {"letters": "1", "cities": "2", "clocks": "3"}
+                if saved_scene in scene_choices:
+                    choice = scene_choices[saved_scene]
+                    print("Returning you to where you left off...")
+                    break
+                elif saved_scene == "final_exhibition":
+                    print("Returning you to the Final Exhibition...")
+                    return
         else:
             print("Invalid choice. Please enter 1, 2, 3, 4, 5, or 6.")
             audit_log("Invalid Input", "Failure")
