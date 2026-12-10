@@ -3,12 +3,15 @@ import hashlib
 from security.security import audit_log
 
 # Save the player's game progress
-def save_game(inventory, story_flags):
+def save_game(inventory, story_flags, *, current_scene=None):
     try:
         game_data = {
             "inventory": inventory,
             "story_flags": story_flags
         }
+
+        if current_scene is not None:
+            game_data["current_scene"] = current_scene
 
         save_data = json.dumps(game_data)
 
@@ -28,7 +31,7 @@ def save_game(inventory, story_flags):
         audit_log("Save Game", "Failure")
 
 # Load the player's saved progress
-def load_game():
+def load_game(*, validate=None):
     try:
         with open("save_game.txt", "r") as file:
             save_data = file.read()
@@ -44,6 +47,11 @@ def load_game():
             return None
 
         game_data = json.loads(save_data)
+
+        if not isinstance(game_data, dict) or (validate is not None and not validate(game_data)):
+            print("Unable to load the game. The save contains invalid progress.")
+            audit_log("Load Game", "Failure - Invalid Progress")
+            return None
 
         print("Game loaded successfully.")
         audit_log("Load Game", "Success")
