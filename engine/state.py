@@ -43,8 +43,9 @@ def valid_progress(data):
         if not isinstance(item, str) or item not in item_descriptions:
             return False
 
-    for decision in flags.values():
-        if not isinstance(decision, bool):
+    # Only accept the story flag names the game actually uses
+    for name, decision in flags.items():
+        if name not in DEFAULT_FLAGS or not isinstance(decision, bool):
             return False
 
     return scene in SCENES
