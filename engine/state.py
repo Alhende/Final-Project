@@ -26,6 +26,11 @@ def enter_scene(scene):
     current_scene = scene
 
 
+# Tell the game engine which scene the player is in
+def get_scene():
+    return current_scene
+
+
 # Save the player's progress
 def save_progress():
     save_game(inventory, story_flags, current_scene=current_scene)
