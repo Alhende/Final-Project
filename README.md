@@ -72,12 +72,43 @@ to different endings.
 - Memory Photograph: Required for the Destroy ending.
 
 ## Team Members
+Group Number: 1
+### Core Engine + Integration
+- Likitha Sri Hurre
+- Ibrahim Raza
+
+Responsibilities:
+- Main game engine and game loop.
+- Game state management.
+- Menu navigation and scene transitions.
+- Integration of game modules.
+
+### Story + Gameplay Systems
 - Sara Alhende
 - Ariana Qasimzada
 
-Both team members collaborated on story development,
-Python programming, NPC interactions, inventory management,
-story branching, game testing, and project documentation.
+Responsibilities:
+- Story development and branching.
+- NPC interactions and dialogue.
+- Inventory management.
+- Development of the three story paths and endings.
+- Game testing and project documentation.
+
+### Challenges + Cybersecurity
+- Aden Wicent Lai
+- Amanuel Aberra
+
+Responsibilities:
+- Gameplay challenges and puzzles.
+- Input validation and error handling.
+- Audit logging.
+- Save and load system.
+- Save file tamper detection.
+
+
+### Team Communication
+
+The team uses GroupMe to communicate, coordinate responsibilities, share project updates, and discuss development progress.
 
 ## How to Run the Game
 1. Open the project folder in VS Code.
@@ -142,3 +173,122 @@ If the saved data is modified without updating the original hash, the game displ
 ## Testing
 
 Sara and Ariana collaborated on developing and testing the game, including story paths, endings, NPC interactions, inventory management, gameplay challenges, and security features.
+
+## Project Flowchart
+![Project Flowchart](docs/flowchart.png)
+
+## Outside Learning Resources
+
+The following resources provide explanations of Python concepts
+included in the project.
+
+### Python Main Function
+- https://www.youtube.com/watch?v=sugvnHA7ElY
+- Explains how `if __name__ == "__main__"` controls when
+  the game starts.
+
+### Python Enumerate
+- https://realpython.com/python-enumerate/
+- Explains how `enumerate()` provides numbered menu choices.
+
+### JSON
+- https://www.youtube.com/watch?v=9N6a-VLBa2I
+- https://docs.python.org/3/library/json.html
+- Explains how Python data can be converted into JSON
+  for saving and loading game progress.
+
+### SHA-256 Hashing
+- https://docs.python.org/3/library/hashlib.html
+- Explains hashing and how it can be used to detect
+  changes to saved game data.
+
+  ### Date and Time
+- https://docs.python.org/3/library/datetime.html
+- Explains how timestamps are generated and formatted
+  for the audit logging system.
+
+### Python Lists and Dictionaries
+- https://docs.python.org/3/tutorial/datastructures.html
+- Explains list and dictionary methods, including
+  clear(), extend(), and update(), which are used
+  when restoring saved game progress.
+  
+  ## Course Materials
+
+The following course materials provide examples of Python
+concepts and techniques relevant to our project:
+
+- Final Project Slides
+- Group Project: Text-Based Adventure Game Instructions
+- inventory.py
+- StoryAndCombat.py
+- menuPLUSvalidation.py
+- loading_saving_gameFile.py
+- combat.py
+
+These materials cover inventory management, story branching,
+dictionaries, lists, functions, input validation, gameplay
+challenges, and file handling.
+
+## Code and Concept Explanations
+
+### Story and Gameplay
+- File: content/story.py
+- Dictionaries and lists organize the story scenes,
+  player choices, and story progress.
+- enumerate() automatically numbers menu choices.
+- The main guard controls when the game starts.
+
+### NPC Interactions
+- File: content/npcs.py
+- Functions, loops, and conditional statements manage
+  character dialogue and player decisions.
+
+### Inventory Management
+- File: systems/inventory.py
+- Lists and dictionaries store inventory items
+  and their descriptions.
+
+### Gameplay Challenges
+- File: systems/challenges.py
+- Conditional statements and input validation
+  determine whether players solve the puzzles.
+
+### Audit Logging
+- File: security/security.py
+- The datetime module generates timestamps.
+- File handling records game events and their results.
+
+### Save and Load System
+- File: security/save_load.py
+- JSON stores and restores game progress.
+- SHA-256 hashing checks saved data for modifications.
+- Exception handling manages file-related errors.
+## Source Acknowledgments
+
+The following references explain programming techniques
+included in the project:
+
+- Story and menu numbering (content/story.py):
+  Python enumerate tutorial and course examples.
+
+- Game execution (content/story.py):
+  Python main function tutorial.
+
+- Inventory management (systems/inventory.py):
+  Course inventory examples and Python data structures
+  documentation.
+
+- Gameplay challenges (systems/challenges.py):
+  Course gameplay and input validation examples.
+
+- Audit logging (security/security.py):
+  Python datetime documentation and file handling examples.
+
+- Save and load system (security/save_load.py):
+  Python JSON documentation and JSON tutorial.
+
+- Tamper detection (security/save_load.py):
+  Python hashlib documentation and the SHA-256 approach
+  recommended in the project instructions.
+  
