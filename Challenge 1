@@ -1,5 +1,4 @@
 from security.security import audit_log
-# Challenge 1: Missing Cities Puzzle
 def missing_cities_puzzle():
     print("\nMISSING CITIES PUZZLE")
     print("Map Keeper: Solve this riddle to receive the map.")
@@ -11,11 +10,16 @@ def missing_cities_puzzle():
         answer = input("Enter your answer(or type 'exit' to leave): ").strip().lower()
         
         if answer == 'exit':
+            
             print("you've left the puzzle")
+            audit_log("missing cities puzzle", "Exited")
+
             return False
         try:
             if not answer or answer.isdigit():
                 raise ValueError
+
+            attempt += 1
             
             if answer == "map" or answer == "a map":
                 print("Correct! You unlocked the Missing City Map.", f"Attempts: {attempts}")
@@ -24,7 +28,7 @@ def missing_cities_puzzle():
             
             else:
                 attempts += 1 
-                print("Incorrect. Return later to try again.", f"Attempts: {attempts}")
+                print("Incorrect. try again.", f"Attempts: {attempts}")
                 audit_log("Missing Cities Puzzle", f"Attempts: {attempts}")
             
         except ValueError:
