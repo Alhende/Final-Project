@@ -261,7 +261,7 @@ def choose_ending():
         else:
             print("Invalid choice. Please enter 1, 2, 3, or 4.")
 # Run the story when this file is executed directly
-if __name__ == "__main__":
+def play_story():
     audit_log("Game Start", "Success")
     while True:
         opening_Scene()
@@ -284,3 +284,5 @@ if __name__ == "__main__":
             if choose_ending():
                 audit_log("Game End", "Success")
                 break
+if __name__ == "__main__":
+    play_story()
