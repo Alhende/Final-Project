@@ -1,0 +1,36 @@
+from security.security import audit_log
+def missing_cities_puzzle():
+    print("\nMISSING CITIES PUZZLE")
+    print("Map Keeper: Solve this riddle to receive the map.")
+    print("What has cities, roads, and rivers, but no people?")
+    
+    attempts = 0
+    
+    while True:
+        answer = input("Enter your answer(or type 'exit' to leave): ").strip().lower()
+        if answer == 'exit':
+            print("you've left the puzzle")
+            audit_log("Missing cities puzzle", "Exited")
+            return False
+        try:
+            if not answer or answer.isdigit() or not all(char.isalpha() or char.isspace() for char in answer):
+                raise ValueError
+        except ValueError:
+            print("This cannot be transcribed, try again ; use only letters")
+            audit_log("Missing Cities Puzzle", "Invalid Input")
+            continue 
+        attempts += 1
+            
+        if answer == "map" or answer == "a map":
+            print("Correct! You unlocked the Missing City Map.", "Failure")
+            audit_log("Missing Cities Puzzle", "Success")
+            return True
+        print("Incorrect. try again.", f"Attempts: {attempts}")
+        audit_log("Missing Cities Puzzle", "Failure")
+            
+      
+            
+            
+            
+            
+
