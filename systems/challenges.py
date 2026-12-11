@@ -90,7 +90,7 @@ def broken_clocks_puzzle():
         else:
             failures += 1
 
-            print(f"{answer} isn't correct. The ground rumbles.")
+            print(f"{answer} isn't correct. The ground rumbles. Try again.")
             
 
             audit_log("Broken Clocks Puzzle", "Failure")
