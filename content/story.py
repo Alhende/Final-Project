@@ -225,9 +225,10 @@ def choose_ending():
     print("2. Become the New Curator")
     print("3. Destroy the Museum")
     print("4. Return to exploring the museum")
+    print("5. ...")
 
     while True:
-        choice = input("Enter 1, 2, 3, or 4: ")
+        choice = input("Enter 1, 2, 3, 4, or 5: ")
 
         if choice == "1":
             if "Silver Key" in inventory:
@@ -255,11 +256,14 @@ def choose_ending():
                 return True
             else:
                 print("\nYou need the Broken Clock Hand and Memory Photograph.")
-        elif choice == "4":
+         elif choice == "4":
             print("\nYou decide to continue exploring the museum.")
             return False
+        elif choice == "5":
+            # Call the existing inventory function here
+
         else:
-            print("Invalid choice. Please enter 1, 2, 3, or 4.")
+            print("Invalid choice. Please enter 1, 2, 3, 4, or 5.")
 # Run the story when this file is executed directly
 def play_story():
     audit_log("Game Start", "Success")
