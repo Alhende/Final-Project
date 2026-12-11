@@ -82,17 +82,17 @@ def clockmaker_interaction():
 
 def curator_interaction():
     print("\nYou meet the Curator.")
-    print("Curator: Welcome back. This museum has been waiting for you.")
+    print("Curator: Welcome back. Explore the three exhibits and recover your lost memories.")
     print("1. Ask why you are here")
     print("2. Ask about the museum")
     while True:
         choice = input("Enter 1 or 2: ")
 
         if choice == "1":
-            print("Curator: You left something important behind.")
+            print("Curator: Talk to the characters in each exhibit to discover clues about your missing memories.")
             return "player_memory_clue"
         elif choice == "2":
-            print("Curator: Every exhibit holds a memory that someone wanted to forget.")
+            print("Curator: Each exhibit holds a forgotten memory. Solve puzzles and collect items to uncover the truth.")
             return "museum_clue"
         else:
             print("Invalid choice.")
