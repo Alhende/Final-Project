@@ -8,29 +8,27 @@ def missing_cities_puzzle():
     
     while True:
         answer = input("Enter your answer(or type 'exit' to leave): ").strip().lower()
-        
         if answer == 'exit':
-            
             print("you've left the puzzle")
-            audit_log("missing cities puzzle", "Exited")
-
+            audit_log("Missing cities puzzle", "Exited")
             return False
         try:
-            if not answer or answer.isdigit() or all(char.isalpha() or char.isspace() for char in answer):
+            if not answer or answer.isdigit() or not all(char.isalpha() or char.isspace() for char in answer):
                 raise ValueError
-
-            attempts += 1
-            
-            if answer == "map" or answer == "a map":
-                print("Correct! You unlocked the Missing City Map.", f"Attempts: {attempts}")
-                audit_log("Missing Cities Puzzle", "Success")
-                return True
-            print("Incorrect. try again.", f"Attempts: {attempts}")
-            audit_log("Missing Cities Puzzle", f"Attempts: {attempts}")
-            
         except ValueError:
             print("This cannot be transcribed, try again ; use only letters")
             audit_log("Missing Cities Puzzle", "Invalid Input")
+            continue 
+        attempts += 1
+            
+        if answer == "map" or answer == "a map":
+            print("Correct! You unlocked the Missing City Map.", "Failure")
+            audit_log("Missing Cities Puzzle", "Success")
+            return True
+        print("Incorrect. try again.", f"Attempts: {attempts}")
+        audit_log("Missing Cities Puzzle", "Failure")
+            
+      
             
             
             
