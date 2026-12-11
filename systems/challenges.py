@@ -8,7 +8,7 @@ def missing_cities_puzzle():
     
     attempts = 0
     while True:
-        answer = input("Enter your answer(or type 'exit' to leave and 'inventory'): ").strip().lower()
+        answer = input("Enter your answer(or type 'exit' to leave and 'inventory' to look through inventory): ").strip().lower()
         if answer == 'exit':
             print("you've left the puzzle")
             audit_log("Missing cities puzzle", "Exited")
@@ -53,8 +53,8 @@ def broken_clocks_puzzle():
 
     # Asks the player to put an answer
     while True:
-        answer = input("\nWhat time comes next? (Type 'exit' to leave the challenge) ").strip().lower()
-
+        answer = input("\nWhat time comes next? (Type 'exit' to leave the challenge or 'inventory' to look through inventory) ").strip().lower()
+ 
         if answer == "exit":
             print("You left the challenge, Clockmaker is still waiting for your help")
             audit_log("Broken Clocks Puzzle", "Exit")
