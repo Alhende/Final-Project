@@ -131,13 +131,19 @@ python3 main.py
 - Location: Hall of Missing Cities.
 - The Map Keeper asks the player to solve a riddle.
 - Success: The player receives the Missing City Map.
-- Failure: The player does not receive the map but can return and try again.
+- Failure: The player can try again without leaving the puzzle.
+- Invalid inputs are rejected, and attempts are counted.
 
 ### Challenge 2: Broken Clocks Puzzle
 - Location: Basement of Broken Clocks.
-- The Clockmaker asks the player to solve a time-based puzzle.
+- The Clockmaker asks the player to identify the next time in a sequence.
 - Success: The player receives the Broken Clock Hand.
-- Failure: The player does not receive the clock hand but can return and try again.
+- Failure: After three incorrect answers, a time disturbance occurs and the challenge resets.
+- Invalid time formats are rejected.
+
+Both challenges allow players to view their inventory
+by typing inventory or leave the challenge by typing exit.
+Challenge results and invalid inputs are recorded in the audit log.
 
 ## Development Challenges
 
