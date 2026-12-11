@@ -40,7 +40,7 @@ def ghost_writer_interaction():
             print("Ghost Writer: The Curator was once a visitor, just like you.")
             return "curator_clue"
         else:
-            print("Invalid choice.")
+            print("Invalid choice. Please enter 1 or 2.")
 
 
 def map_keeper_interaction():
@@ -58,7 +58,7 @@ def map_keeper_interaction():
             print("Map Keeper: The Curator erased the cities to hide their memories.")
             return "missing_cities_clue"
         else:
-            print("Invalid choice.")
+            print("Invalid choice. Please enter 1 or 2.")
 
 
 
@@ -76,7 +76,7 @@ def clockmaker_interaction():
             print("Clockmaker: You need to recover the missing memories to change time.")
             return "time_clue"
         else:
-            print("Invalid choice.")
+            print("Invalid choice. Please enter 1 or 2.")
 
 
 
@@ -95,4 +95,4 @@ def curator_interaction():
             print("Curator: Each exhibit holds a forgotten memory. Solve puzzles and collect items to uncover the truth.")
             return "museum_clue"
         else:
-            print("Invalid choice.")
+            print("Invalid choice. Please enter 1 or 2.")
