@@ -20,17 +20,74 @@ def missing_cities_puzzle():
 # Challenge 2: Broken Clocks Puzzle
 def broken_clocks_puzzle():
     print("\nBROKEN CLOCKS PUZZLE")
-    print("Clockmaker: Solve this puzzle to receive the clock hand.")
-    print("The museum is frozen at 2:17 AM.")
-    print("What time will it be one minute later?")
+    print("Clockmaker: I've been trying to understand these clocks for years.")
+    print("Maybe you can figure out what I missed.")
+    print("Look at the times and tell me what comes next.")
+    print("But be careful if you input the incorrect time a time disturbance happens")
 
-    answer = input("Enter your answer: ").strip().lower()
+    clock1 = "4:32"
+    clock2 = "7:47"
+    clock3 = "11:02"
 
-    if answer == "2:18" or answer == "2:18 am":
-        print("Correct! You unlocked the Broken Clock Hand.")
-        audit_log("Broken Clocks Puzzle", "Success")
-        return True
-    else:
-        print("Incorrect. Return later to try again.")
-        audit_log("Broken Clocks Puzzle", "Failure")
-        return False
+    failures = 0
+
+    print("\nClock 1:", clock1)
+    print("Clock 2:", clock2)
+    print("Clock 3:", clock3)
+
+    # Asks the player to put an answer
+    while True:
+        answer = input("\nWhat time comes next? (Type 'exit' to leave the challenge) ").strip().lower()
+
+        if answer == "exit":
+            print("You left the challenge, Clockmaker is still waiting for your help")
+            audit_log("Broken Clocks Puzzle", "Exit")
+            return False
+       
+
+        if answer == "":
+            print("The Clockmaker cannot see anything. Try again.")
+            audit_log("Broken Clocks Puzzle", "Invalid Input")
+            continue
+
+        # Make sure the player enters numbers instead of letters & records
+        if not answer.replace(":", "").isdigit():
+            print(f"{answer} isn't a valid time. Try using numbers.")
+            audit_log("Broken Clocks Puzzle", "Invalid Input")
+            continue
+        #checks answer if it is a real time
+        if ":" in answer:
+            hour, minute = answer.split(":")
+
+            if int(hour) > 12 or int(hour) < 1 or int(minute) > 59:
+                print("Clockmaker has never seen this time before. Try again.")
+                audit_log("Broken Clocks Puzzle", "Invalid Input")
+                continue
+
+        # Check if the answer is correct
+        if answer == "2:17" or answer == "217":
+            print("\nThe last clock starts moving...")
+            print("Then all three clocks stop at once.")
+            print("Clockmaker: I can't believe you actually solved it!")
+            #Gives Broken clock hand when challenge beaten
+            print("You received the Broken Clock Hand!")
+
+            audit_log("Broken Clocks Puzzle", "Success")
+            return True
+            #Created a failure counter, once the player reaches 3 tries it resets.
+        else:
+            failures += 1
+
+            print(f"{answer} isn't correct. The ground rumbles.")
+            
+
+            audit_log("Broken Clocks Puzzle", "Failure")
+
+            if failures == 3:
+                print("\nThe clocks start spinning backwards!")
+                print("Clockmaker: No! A Time Disturance!")
+                print("The challenge starts over.")
+
+                failures = 0
+
+            continue
