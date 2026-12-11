@@ -1,21 +1,38 @@
-from security.security import audit_log
 # Challenge 1: Missing Cities Puzzle
+from security.security import audit_log
+from inventory import add_item, see_inventory
 def missing_cities_puzzle():
-    print("\nMISSING CITIES PUZZLE")
+    print("\nMISSING CITIES PUZZLE") 
     print("Map Keeper: Solve this riddle to receive the map.")
     print("What has cities, roads, and rivers, but no people?")
-
-    answer = input("Enter your answer: ").strip().lower()
-
-    if answer == "map" or answer == "a map":
-        print("Correct! You unlocked the Missing City Map.")
-        audit_log("Missing Cities Puzzle", "Success")
-        return True
-    else:
-        print("Incorrect. Return later to try again.")
+    
+    attempts = 0
+    while True:
+        answer = input("Enter your answer(or type 'exit' to leave): ").strip().lower()
+        if answer == 'exit':
+            print("you've left the puzzle")
+            audit_log("Missing cities puzzle", "Exited")
+            return False
+        if answer == "inventory":
+            see_inventory()
+            continue
+        
+        try:
+            if not answer or answer.isdigit() or not all(char.isalpha() or char.isspace() for char in answer):
+                raise ValueError
+        except ValueError:
+            print("This cannot be transcribed, try again ; use only letters")
+            audit_log("Missing Cities Puzzle", "Invalid Input")
+            continue 
+        attempts += 1
+            
+        if answer == "map" or answer == "a map":
+            print("Correct! You unlocked the Missing City Map.", "Success")
+            audit_log("Missing Cities Puzzle", "Success")
+            add_item("Missing City Map")
+            return True
+        print("Incorrect. try again.", f"Attempts: {attempts}")
         audit_log("Missing Cities Puzzle", "Failure")
-        return False
-
 
 # Challenge 2: Broken Clocks Puzzle
 def broken_clocks_puzzle():
@@ -43,6 +60,10 @@ def broken_clocks_puzzle():
             print("You left the challenge, Clockmaker is still waiting for your help")
             audit_log("Broken Clocks Puzzle", "Exit")
             return False
+            
+        if answer == "inventory":
+            see_inventory()
+            continue
        
 
         if answer == "":
@@ -90,7 +111,7 @@ def broken_clocks_puzzle():
         else:
             failures += 1
 
-            print(f"{answer} isn't correct. The ground rumbles. Try again.")
+            print(f"{answer} isn't correct. The ground rumbles.")
             
 
             audit_log("Broken Clocks Puzzle", "Failure")
