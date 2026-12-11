@@ -153,14 +153,16 @@ def opening_Scene():
         print("\nWhat would you like to do?")
         for index, letter_choice in enumerate(letters_scene["choices"]):
             print(str(index + 1) + ". " + letter_choice)
-
+        print("3. View inventory")
         while True:
-            letter_choice = input("Enter 1 or 2: ")
+            letter_choice = input("Enter 1, 2, or 3: ")
 
             if letter_choice in ["1", "2"]:
                 break
+            elif letter_choice == "3":
+                show_inventory()
             else:
-                print("Invalid choice. Please enter 1 or 2.")
+                print("Invalid choice. Please enter 1, 2, or 3.")
 
         if letter_choice == "1":
             print("\nYou carefully open the sealed letter.")
