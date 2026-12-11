@@ -9,7 +9,7 @@ def forgotten_visitor_interaction():
     print("2. What is the Final Exhibition?")
 
     while True:
-        choice = input("Enter 1 or 2: ")
+        choice = input("Enter 1 or 2: ").strip()
 
         if choice == "1":
             print("\nYou: How do you know me?")
@@ -31,7 +31,7 @@ def ghost_writer_interaction():
     print("1. Ask about the sealed letter")
     print("2. Ask about the Curator")
     while True:
-        choice = input("Enter 1 or 2: ")
+        choice = input("Enter 1 or 2: ").strip()
 
         if choice == "1":
             print("Ghost Writer: The letter contains a memory the Curator wants to hide.")
@@ -40,7 +40,7 @@ def ghost_writer_interaction():
             print("Ghost Writer: The Curator was once a visitor, just like you.")
             return "curator_clue"
         else:
-            print("Invalid choice.")
+            print("Invalid choice. Please enter 1 or 2.")
 
 
 def map_keeper_interaction():
@@ -49,7 +49,7 @@ def map_keeper_interaction():
     print("1. Ask about the hidden city")
     print("2. Ask why the cities disappeared")
     while True:
-        choice = input("Enter 1 or 2: ")
+        choice = input("Enter 1 or 2: ").strip()
 
         if choice == "1":
             print("Map Keeper: Look beneath the oldest map to find the hidden entrance.")
@@ -58,7 +58,7 @@ def map_keeper_interaction():
             print("Map Keeper: The Curator erased the cities to hide their memories.")
             return "missing_cities_clue"
         else:
-            print("Invalid choice.")
+            print("Invalid choice. Please enter 1 or 2.")
 
 
 
@@ -68,7 +68,7 @@ def clockmaker_interaction():
     print("1. Ask about the broken clock")
     print("2. Ask how to stop the clock")
     while True:
-        choice = input("Enter 1 or 2: ")
+        choice = input("Enter 1 or 2: ").strip()
         if choice == "1":
             print("Clockmaker: The clock stopped when the museum's first memory disappeared.")
             return "clock_clue"
@@ -76,23 +76,23 @@ def clockmaker_interaction():
             print("Clockmaker: You need to recover the missing memories to change time.")
             return "time_clue"
         else:
-            print("Invalid choice.")
+            print("Invalid choice. Please enter 1 or 2.")
 
 
 
 def curator_interaction():
     print("\nYou meet the Curator.")
-    print("Curator: Welcome back. This museum has been waiting for you.")
+    print("Curator: Welcome back. Explore the three exhibits and recover your lost memories.")
     print("1. Ask why you are here")
     print("2. Ask about the museum")
     while True:
-        choice = input("Enter 1 or 2: ")
+        choice = input("Enter 1 or 2: ").strip()
 
         if choice == "1":
-            print("Curator: You left something important behind.")
+            print("Curator: Talk to the characters in each exhibit to discover clues about your missing memories.")
             return "player_memory_clue"
         elif choice == "2":
-            print("Curator: Every exhibit holds a memory that someone wanted to forget.")
+            print("Curator: Each exhibit holds a forgotten memory. Solve puzzles and collect items to uncover the truth.")
             return "museum_clue"
         else:
-            print("Invalid choice.")
+            print("Invalid choice. Please enter 1 or 2.")
