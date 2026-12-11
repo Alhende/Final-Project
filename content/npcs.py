@@ -31,7 +31,7 @@ def ghost_writer_interaction():
     print("1. Ask about the sealed letter")
     print("2. Ask about the Curator")
     while True:
-        choice = input("Enter 1 or 2: ")
+         choice = input("Enter 1 or 2: ").strip()
 
         if choice == "1":
             print("Ghost Writer: The letter contains a memory the Curator wants to hide.")
@@ -68,7 +68,7 @@ def clockmaker_interaction():
     print("1. Ask about the broken clock")
     print("2. Ask how to stop the clock")
     while True:
-        choice = input("Enter 1 or 2: ")
+        choice = input("Enter 1 or 2: ").strip()
         if choice == "1":
             print("Clockmaker: The clock stopped when the museum's first memory disappeared.")
             return "clock_clue"
@@ -86,7 +86,7 @@ def curator_interaction():
     print("1. Ask why you are here")
     print("2. Ask about the museum")
     while True:
-        choice = input("Enter 1 or 2: ")
+        choice = input("Enter 1 or 2: ").strip()
 
         if choice == "1":
             print("Curator: Talk to the characters in each exhibit to discover clues about your missing memories.")
