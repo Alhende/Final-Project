@@ -1,6 +1,6 @@
 from security.security import audit_log
 def missing_cities_puzzle():
-    print("\nMISSING CITIES PUZZLE")
+    print("\nMISSING CITIES PUZZLE") 
     print("Map Keeper: Solve this riddle to receive the map.")
     print("What has cities, roads, and rivers, but no people?")
     
