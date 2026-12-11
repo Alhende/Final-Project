@@ -31,7 +31,7 @@ def ghost_writer_interaction():
     print("1. Ask about the sealed letter")
     print("2. Ask about the Curator")
     while True:
-         choice = input("Enter 1 or 2: ").strip()
+        choice = input("Enter 1 or 2: ").strip()
 
         if choice == "1":
             print("Ghost Writer: The letter contains a memory the Curator wants to hide.")
@@ -49,7 +49,7 @@ def map_keeper_interaction():
     print("1. Ask about the hidden city")
     print("2. Ask why the cities disappeared")
     while True:
-        choice = input("Enter 1 or 2: ")
+        choice = input("Enter 1 or 2: ").strip()
 
         if choice == "1":
             print("Map Keeper: Look beneath the oldest map to find the hidden entrance.")
