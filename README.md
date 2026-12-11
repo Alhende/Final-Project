@@ -70,6 +70,9 @@ to different endings.
 - Missing City Map: Required for the New Curator ending.
 - Broken Clock Hand: Required for the Destroy ending.
 - Memory Photograph: Required for the Destroy ending.
+Players can view their inventory from the main hall,
+NPC interactions, the Room of Unsent Letters, and
+the ending selection menu.
 
 ## Team Members
 Group Number: 1
@@ -116,9 +119,8 @@ The team uses GroupMe to communicate, coordinate responsibilities, share project
 3. Run the following command:
 
 ```bash
-python3 -m content.story
+python3 main.py
 ```
-
 4. Follow the instructions displayed in the terminal.
 5. Enter the numbers to explore rooms, interact with
    characters, collect items, and choose an ending.
@@ -237,7 +239,8 @@ challenges, and file handling.
 - Dictionaries and lists organize the story scenes,
   player choices, and story progress.
 - enumerate() automatically numbers menu choices.
-- The main guard controls when the game starts.
+- main.py is the entry point that starts the game.
+- engine/game_engine.py manages game execution and handles interruptions.
 
 ### NPC Interactions
 - File: content/npcs.py
@@ -272,9 +275,8 @@ included in the project:
 - Story and menu numbering (content/story.py):
   Python enumerate tutorial and course examples.
 
-- Game execution (content/story.py):
+- Game execution (main.py and engine/game_engine.py):
   Python main function tutorial.
-
 - Inventory management (systems/inventory.py):
   Course inventory examples and Python data structures
   documentation.
