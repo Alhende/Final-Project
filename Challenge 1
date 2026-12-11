@@ -16,20 +16,17 @@ def missing_cities_puzzle():
 
             return False
         try:
-            if not answer or answer.isdigit():
+            if not answer or answer.isdigit() or all(char.isalpha() or char.isspace() for char in answer):
                 raise ValueError
 
-            attempt += 1
+            attempts += 1
             
             if answer == "map" or answer == "a map":
                 print("Correct! You unlocked the Missing City Map.", f"Attempts: {attempts}")
                 audit_log("Missing Cities Puzzle", "Success")
                 return True
-            
-            else:
-                attempts += 1 
-                print("Incorrect. try again.", f"Attempts: {attempts}")
-                audit_log("Missing Cities Puzzle", f"Attempts: {attempts}")
+            print("Incorrect. try again.", f"Attempts: {attempts}")
+            audit_log("Missing Cities Puzzle", f"Attempts: {attempts}")
             
         except ValueError:
             print("This cannot be transcribed, try again ; use only letters")
