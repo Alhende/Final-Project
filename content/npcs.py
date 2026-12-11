@@ -9,7 +9,7 @@ def forgotten_visitor_interaction():
     print("2. What is the Final Exhibition?")
 
     while True:
-        choice = input("Enter 1 or 2: ")
+        choice = input("Enter 1 or 2: ").strip()
 
         if choice == "1":
             print("\nYou: How do you know me?")
