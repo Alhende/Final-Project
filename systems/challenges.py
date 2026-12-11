@@ -57,14 +57,26 @@ def broken_clocks_puzzle():
             continue
         #checks answer if it is a real time
         if ":" in answer:
-            hour, minute = answer.split(":")
+            clock_parts = answer.split(":")
 
+            if len(clock_parts) != 2:
+                print("Clockmaker doesn't recognize that format please make it (hour:minute).")
+                audit_log("Broken Clocks Puzzle", "Invalid Input")
+                continue
+
+            hour, minute = clock_parts
+
+            if hour == "" or minute == "":
+                print("You must enter both hour and minute.")
+                audit_log("Broken Clocks Puzzle", "Invalid Input")
+                continue
+                
             if int(hour) > 12 or int(hour) < 1 or int(minute) > 59:
                 print("Clockmaker has never seen this time before. Try again.")
                 audit_log("Broken Clocks Puzzle", "Invalid Input")
                 continue
 
-        # Check if the answer is correct
+        # Checks if the answer is correct
         if answer == "2:17" or answer == "217":
             print("\nThe last clock starts moving...")
             print("Then all three clocks stop at once.")
